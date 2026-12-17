@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eldonna Edwards</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0D1117;--d:#FBF6EC;--g:#F2B44C;--bl:#2E4A7D;--pl:#5B3A55;--co:#D9644A;--k:#1B1A17;--l:#F5EFE2;--io:cubic-bezier(.76,0,.24,1);--o:cubic-bezier(.2,.75,.15,1)}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--d);color:var(--k);font:18px/1.6 'Instrument Sans',sans-serif;overflow-x:clip}
+h1,h2,h3,.serif,blockquote.big{font-family:'Instrument Serif',serif;font-weight:400;line-height:.92;letter-spacing:-.02em}h1{font-size:clamp(64px,14vw,230px)}h2{font-size:clamp(48px,8vw,130px)}h3{font-size:clamp(36px,5vw,72px)}em{color:var(--g)}a{color:inherit}p{max-width:65ch;margin-bottom:14px}
+.btn{display:inline-block;background:var(--g);color:var(--k);border:0;border-radius:99px;padding:12px 24px;font:600 15px 'Instrument Sans';text-decoration:none;cursor:pointer;margin:0 8px 8px 0}
+.night{background:var(--n);color:var(--l)}.sec{padding:120px 7vw}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}.mid{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+#brand{position:fixed;top:20px;left:24px;z-index:62;font:italic 26px 'Instrument Serif';text-decoration:none;color:var(--l);mix-blend-mode:difference}
+#burger{position:fixed;top:14px;right:18px;z-index:62;width:56px;height:56px;border-radius:50%;border:1px solid #f5efe255;background:#0d111799;backdrop-filter:blur(10px);cursor:pointer;transition:translate .3s var(--o)}
+#burger i{position:absolute;left:17px;width:22px;height:2px;background:var(--l);top:23px;transition:.5s var(--io)}#burger i+i{top:31px}.open #burger i{top:27px;rotate:45deg}.open #burger i+i{rotate:-45deg}
+#menu{position:fixed;inset:0;height:100svh;z-index:60;background:var(--g);color:var(--l);clip-path:circle(0 at calc(100% - 46px) 42px);visibility:hidden;display:flex;flex-direction:column;justify-content:center;padding:80px 7vw 20px;transition:clip-path .9s var(--io),background .4s,visibility 0s .9s}
+.open{overflow:hidden}.open #menu{clip-path:circle(150% at calc(100% - 46px) 42px);visibility:visible;background:var(--n);transition:clip-path .9s var(--io),background .5s .45s}
+#menu.wipe{clip-path:inset(0 0 100% 0)}
+#menu nav a{display:block;overflow:clip;font:clamp(56px,11vh,140px)/.98 'Instrument Serif';text-decoration:none;transition:opacity .4s}#menu nav span{display:inline-block;transform:translateY(110%);transition:transform .7s var(--o),translate .4s var(--o),color .3s;transition-delay:var(--dl),0s,0s}
+.open #menu nav span{transform:none}small{font:500 13px 'Instrument Sans';margin-right:16px;vertical-align:top}#menu nav:hover a{opacity:.25}#menu nav a:hover{opacity:1}#menu nav a:hover span{translate:30px;font-style:italic;color:var(--g)}
+#menu footer{display:flex;flex-wrap:wrap;gap:22px;margin-top:auto;font-size:14px}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--g);background:var(--n) center/cover;color:var(--l);font:italic 24px/1.1 'Instrument Serif';padding:16px}
+#float{position:fixed;left:0;top:0;width:200px;height:270px;z-index:61;pointer-events:none;opacity:0;transition:opacity .3s}
+#fly{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 18px 7px #f2b44c88;z-index:40;pointer-events:none}
+#hero{position:relative;height:100svh;overflow:clip}#hero>.ly{position:absolute;inset:0;pointer-events:none}#stars{background:radial-gradient(1px 1px at 20% 30%,var(--l),transparent),radial-gradient(1px 1px at 70% 20%,var(--l),transparent),radial-gradient(1px 1px at 40% 70%,var(--l),transparent);background-size:190px 170px}
+.ly svg{position:absolute;bottom:0;width:100%;height:30%}
+#spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(200px at var(--x,50%) var(--y,40%),#f2b44c2e,transparent)}
+#words{position:absolute;inset:0;pointer-events:none;-webkit-mask:radial-gradient(200px at var(--x,-300px) var(--y,-300px),#000,transparent);mask:radial-gradient(200px at var(--x,-300px) var(--y,-300px),#000,transparent)}#words b{position:absolute;font:italic 36px 'Instrument Serif';color:var(--g)}
+#hero .copy{position:relative;height:100%;padding:60px 5vw}#hero h1 i{font-style:inherit;animation:lit .6s both}@keyframes lit{from{opacity:0;text-shadow:0 0 30px var(--g)}}
+#line{height:250vh}#line p{font:clamp(34px,5vw,72px)/1.1 'Instrument Serif';max-width:18em;padding:0 24px}#line span{opacity:.12;transition:color .5s}
+.book{position:sticky;top:0;height:100svh;color:var(--l);display:grid;grid-template-columns:1fr 1.3fr;gap:6vw;align-items:center;padding:80px 7vw;transform-origin:center top;overflow:clip}
+.book .cover{width:min(300px,30vw);aspect-ratio:2/3;justify-self:center;box-shadow:20px 30px 50px #0007;animation:float 5s ease-in-out infinite alternate;transition:transform .2s}@keyframes float{to{translate:0 -14px}}
+.badge{display:inline-block;border:1px solid;border-radius:99px;padding:2px 14px;font-size:14px;margin-bottom:16px}.book h3{margin-bottom:18px}
+.drawer{position:absolute;inset:auto 0 0;height:80%;background:var(--d);color:var(--k);overflow:auto;padding:30px 8vw;transform:translateY(102%);visibility:hidden;transition:.7s var(--io);border-radius:28px 28px 0 0;z-index:2}.drawer.show{transform:none;visibility:visible}
+#kind{height:400vh}#kind svg{position:absolute;inset:0;width:100%;height:100%}#dawn{position:absolute;inset:0;background:var(--d);opacity:0}#beat{position:relative;font:clamp(36px,5.5vw,84px)/1 'Instrument Serif';padding:24px;max-width:15em;transition:opacity .3s;text-shadow:0 0 20px var(--bg),0 0 20px var(--bg)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:0 7vw}.split>.pin{display:flex;align-items:center}#photo{width:100%;height:70svh;position:relative}#photo .ph{position:absolute;inset:0;opacity:0;transition:opacity .7s}#photo .on{opacity:1}.para{min-height:80vh;display:flex;flex-direction:column;justify-content:center}
+#koka{position:relative;cursor:default}#koka::after{content:"🐾";position:absolute;left:100%;opacity:0;transition:.3s}#koka:hover::after{opacity:1}
+#tilt{margin:40px auto;max-width:1000px;aspect-ratio:16/9}
+.topic{border-top:1px solid;padding:18px 0;font:clamp(26px,3.4vw,48px)/1.1 'Instrument Serif';transition:.5s var(--o)}.topic:hover{padding:44px 20px;background:var(--co)}
+#quotes{display:grid;min-height:340px}blockquote.big{grid-area:1/1;font:italic clamp(28px,3.4vw,52px)/1.1 'Instrument Serif';opacity:0;transition:opacity .9s}blockquote.big.on{opacity:1}blockquote cite{display:block;font:500 14px 'Instrument Sans';margin-top:14px}
+.mq{overflow:clip;white-space:nowrap;padding:8px 0}.mq div{display:inline-block;animation:mq 60s linear infinite}.mq:hover div{animation-play-state:paused}.mq+.mq div{animation-direction:reverse}@keyframes mq{to{transform:translateX(-50%)}}.mq span{display:inline-block;background:#fff8;border:1px solid var(--g);border-radius:99px;padding:10px 22px;margin-right:14px}
+#events .pin{display:flex;flex-direction:column;justify-content:center}#events .head{padding:0 7vw}#road{display:flex;gap:30px;width:max-content;padding:50px 7vw;position:relative}#road::before{content:"";position:absolute;top:24px;left:7vw;right:7vw;height:4px;background:var(--g);transform-origin:left;transform:scaleX(var(--p,0))}
+.tk{width:290px;background:#fff;border:2px dashed var(--k);border-radius:14px;padding:20px;text-decoration:none;transform:perspective(700px) rotateX(-90deg);transform-origin:top;opacity:0;transition:.6s var(--o)}.tk.on{transform:none;opacity:1}.tk b{display:block;font:30px/1 'Instrument Serif';margin-bottom:8px}
+#club{height:260vh}#phone{width:min(300px,80vw);height:min(600px,78svh);border:10px solid var(--k);border-radius:46px;background:var(--pl);color:var(--l);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px}
+#call{position:absolute;inset:0;background:var(--d);overflow:auto;padding:90px 8vw 30px;clip-path:circle(0 at 50% 65%);transition:clip-path .9s var(--io)}#call.on{clip-path:circle(150% at 50% 65%)}
+#letter{max-width:640px;margin:40px auto;perspective:1400px;transition:1.2s var(--io)}.fold{background:#fff;padding:18px 30px;border-bottom:1px dashed #0003;transform-origin:top;transform:rotateX(-100deg);transition:transform .8s var(--o)}.on .fold{transform:none}.fold:nth-child(2){transition-delay:.25s}.fold:nth-child(3){transition-delay:.5s}
+input,textarea{width:100%;border:0;border-bottom:1px solid var(--k);background:none;font:18px 'Instrument Sans';padding:8px 0;margin-bottom:10px}#letter.fly{transform:translate(100vw,-70vh) rotate(25deg) scale(.15);clip-path:polygon(0 0,100% 50%,0 100%,25% 50%)}
+#end{position:relative;overflow:clip;text-align:center;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:30px}#sun{position:absolute;left:50%;bottom:-45vw;width:90vw;height:90vw;margin-left:-45vw;border-radius:50%;background:radial-gradient(var(--g) 40%,#f2b44c55 55%,transparent 70%)}#end svg,#end p{position:relative;margin-inline:auto}#end svg{width:100%}#end a{margin:0 10px}
+@media(max-width:800px){.book{grid-template-columns:1fr;gap:12px;padding:80px 24px 20px;align-content:center}.book .cover{width:120px}.book h3{margin-bottom:8px}.book p{font-size:15px}.split{grid-template-columns:1fr}.split>.pin{height:45svh;z-index:2;background:var(--d)}#photo{height:36svh}.para{min-height:55vh}#menu nav a{font-size:48px;line-height:1.15}#float,#spot,#words{display:none}
+#events{height:auto!important}#events .pin{position:static;height:auto;padding:80px 0}#road{flex-direction:column;width:auto;padding:30px 24px 0 44px;transform:none!important}#road::before{left:20px;top:30px;bottom:0;width:4px;height:auto;transform:none}.tk{width:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fly,#float{display:none}#line,#kind,#club{height:auto!important}#line .pin,#kind .pin,#club .pin{position:static;height:auto;min-height:100svh}.book{position:relative}#events{height:auto!important}#events .pin{position:static;height:auto}#road{width:auto;flex-wrap:wrap;transform:none!important}.tk,.fold{transform:none;opacity:1}#call{position:relative;clip-path:none}#phone{display:none}}
+</style></head><body>
+<a id="brand" href="#hero">Eldonna Edwards</a>
+<button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+<div id="menu"><nav></nav><footer><a href="https://facebook.com/EldonnaEdwardsAuthor">Facebook</a><a href="https://www.instagram.com/eldonnaedwardsauthor/">Instagram</a><a href="https://twitter.com/EldonnaEdwards">Twitter</a><span>Luminous Voices, Unlikely Heroes</span></footer></div>
+<div id="float" class="ph"></div><div id="fly"></div>
+
+<header id="hero" class="night"><div class="ly" id="stars" data-s=".5"></div>
+<div class="ly" data-s=".3"><svg viewBox="0 0 800 200" preserveAspectRatio="none"><path fill="#182033" d="M0 120Q200 80 400 120T800 100V200H0Z"/><path stroke="#182033" stroke-width="5" stroke-dasharray="3 9" d="M0 105H800"/></svg></div>
+<div class="ly" data-s="-.1"><svg viewBox="0 0 800 200" preserveAspectRatio="none"><path fill="#05070a" d="M0 200V150L20 180L35 120L50 185L90 140L100 190L160 130L170 185L260 160L270 190L380 135L395 188L500 150L515 190L610 125L625 186L720 140L730 188L800 120V200Z"/></svg></div>
+<div id="spot"></div><div id="words"><b style="left:8%;top:18%">home</b><b style="left:70%;top:15%">belonging</b><b style="left:80%;top:55%">kindness</b><b style="left:12%;top:68%">secrets</b><b style="left:55%;top:74%">family</b><b style="left:45%;top:8%">courage</b></div>
+<div class="copy mid"><p>Author / Speaker</p><h1></h1><p class="serif" style="font-size:34px;margin:18px 0">Eldonna Edwards</p><a class="btn" href="#books">Meet the books</a></div></header>
+
+<section id="line" class="night"><div class="pin mid"><p>Eldonna is drawn to stories about community--the places we live, the families we're born into, and the tribes we gravitate toward.</p></div></section>
+
+<section id="books"></section>
+
+<section id="kind" class="night"><div class="pin mid"><div id="dawn"></div><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><p id="beat"></p></div></section>
+
+<section id="bio" class="split"><div class="pin"><div id="photo"><div class="ph on">Eldonna<br>(photo 1 to come)</div><div class="ph">Photo 2<br>to come</div><div class="ph">Eldonna and Koka<br>(photo to come)</div></div></div><div>
+<div class="para"><h2>About <em>Eldonna</em></h2><p>Eldonna Edwards is a beloved writing instructor, keynote speaker and former creative journaling facilitator, who grew up in a large family nestled between cornfields and churches in the provincial Midwest, an upbringing that provided a fertile background from which to harvest setting and characters. The voice in her award-winning debut novel THIS I KNOW comes straight from the heart. In her second novel, CLOVER BLUE, Eldonna once again explores themes of otherness and belonging, and the true definition of home. She's also the subject of the award-winning documentary "Perfect Strangers" that follows one kidney patient and one potential kidney donor in their search for a possible match. Her memoir LOST IN TRANSPLANTATION also chronicles this life-changing decision.</p></div>
+<div class="para"><p>Eldonna is drawn to stories about community--the places we live, the families we're born into, and the tribes we gravitate toward. She prefers hometown settings peopled with recognizable characters from the grocery store, a neighborhood cafe or noisy schoolyard. Her books explore the bigger questions of one's meaning and purpose, and the overlapping consequences of our choices, good and bad. Eldonna integrates humor into her stories to balance the complex and sometimes darker aspects of challenging situations.</p></div>
+<div class="para"><p>She currently lives on the central California coast with her beloved 4-legged companion <span id="koka">Koka</span>.</p><div><a class="btn" href="http://www.perfectstrangersmovie.com/">Watch "Perfect Strangers"</a></div></div></div></section>
+
+<section id="speaking" class="sec night"><h2>Need an <em>inspirational</em> speaker for your event?</h2><div id="tilt" class="ph">Eldonna speaking<br>(photo to come)</div><p>Whether you're looking for a keynote speaker to inspire conference attendees or facilitate breakout sessions for workplace staff, Eldonna is the perfect choice. A born communicator, Eldonna's warm engaging personality and uplifting style consistently wins over the hearts and minds of participants. Her encouraging talks on kindness, positivity, and creative self-discovery are designed to leave attendees with a new perspective on relating to others, both at work and in their personal lives.</p>
+<div class="topic">Love is a Verb: Altruism as a Way of Finding Meaning and Purpose in Your Life</div><div class="topic">Lost in Transplantation: A Living Donor's Perspective (also for medical staff)</div><div class="topic">Writing a Memoir/Novel Worth Reading (For Writer's Conferences and Groups)</div><br><a class="btn" href="#contact">Invite Eldonna to speak</a></section>
+
+<section class="sec"><h2>Kind <em>words</em></h2><br><div id="quotes"></div><div class="mq"><div></div></div><div class="mq"><div></div></div><p style="font-size:14px">Central CA Women's Conference attendees</p></section>
+
+<section id="events"><div class="pin"><div class="head"><h2>On the <em>road</em></h2><p>The 2019 launch tour for Clover Blue and the paperback release of This I Know</p><p><b>Michigan → California</b></p></div><div id="road"></div></div></section>
+
+<section id="clubs"><div id="club" class="night"><div class="pin mid"><div id="phone"><p class="serif" style="font-size:52px">Eldonna</p><p>Incoming video call…</p><p style="font-size:56px">📹</p></div>
+<div id="call" style="color:var(--k)"><h2>Invite me to your <em style="color:var(--co)">book club</em></h2><br><p>If you would like me to visit your book club by phone, FaceTime, or Skype, a 30-minute-long online or phone visit with your club is always free, and easy to arrange through NovelNetwork, which is free to join.</p><p>Most of my books include a readers guide at the end, but if you choose one that does not, just drop me an email and I will send you a PDF of questions regarding that book to help you with your discussion time. If you choose one of my books as a club read, please send me a photo of your group with the book in hand, and I will happily post it here on this page! Just send your photo to eldonna at gmail dot com!</p><a class="btn" href="https://novelnetwork.com/home-author-connect/">Book a free visit on NovelNetwork</a></div></div></div></section>
+
+<section id="contact" class="sec"><h2>Let's <em>talk</em></h2>
+<form id="letter"><div class="fold"><input name="name" placeholder="Name" aria-label="Name" required></div><div class="fold"><input name="email" type="email" placeholder="Email" aria-label="Email" required></div><div class="fold"><textarea name="message" rows="4" placeholder="Message" aria-label="Message" required></textarea><button class="btn">Send</button><p id="note" role="status"></p></div></form>
+<p>Mail: Eldonna Edwards, PO Box 414, Avila Beach, CA 93424</p><p>Media inquiries: <a href="mailto:vengstrand@kensingtonbooks.com">Vida Engstrand, Communications Director</a></p><p>Press and publicity for her novels: <a href="mailto:claire@rhaliterary.com">Claire Anderson-Wheeler, Regal Hoffman &amp; Assoc.</a></p></section>
+
+<footer id="end" class="night"><div id="sun"></div><svg viewBox="0 0 1000 150"><text id="name" x="5" y="120" textLength="990" lengthAdjust="spacingAndGlyphs" font-family="Instrument Serif" font-size="150" fill="#F5EFE2">Eldonna Edwards</text></svg><p><a href="https://facebook.com/EldonnaEdwardsAuthor">Facebook</a><a href="https://www.instagram.com/eldonnaedwardsauthor/">Instagram</a><a href="https://twitter.com/EldonnaEdwards">Twitter</a></p><p>© 2026 Eldonna Edwards</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+// ADD IMAGE PATHS AND YOUR FORM ENDPOINT (e.g. Formspree URL) HERE
+const IMG={covers:["","",""],bio:["","",""],speaking:""},ENDPOINT="";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=v=>Math.min(1,Math.max(0,v));
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches,mob=innerWidth<=800,root=document.documentElement;
+const put=(e,s)=>{if(s){e.style.backgroundImage=`url("${s}")`;e.textContent=''}};
+let lenis;if(!rm&&window.Lenis){lenis=new Lenis({lerp:.09});const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}
+const go=h=>{const t=$(h);lenis?lenis.scrollTo(t):t.scrollIntoView()};
+
+const B=[["#2E4A7D","CLOVER BLUE","Now Available in Paperback!","Set against the backdrop of a 1970s commune in Northern California, Clover Blue is a compelling, beautifully written story of a young boy’s search for identity.",
+`There are many things twelve-year-old Clover Blue isn’t sure of: his exact date of birth, his name before he was adopted into the Saffron Freedom Community, or who his first parents were. What he does know with certainty is that among this close-knit, nature-loving group, he is happy. Here, everyone is family, regardless of their disparate backgrounds—surfer, midwife, Grateful Dead groupie, Vietnam deserter. But despite his loyalty to the commune and its guru-like founder Goji, Blue grapples with invisible ties toward another family—the one he doesn’t remember.
+With the urging of his fearless and funny best friend, Harmony, Clover Blue begins to ask questions. For the first time, Goji’s answers fail to satisfy. The passing months bring upheaval to their little clan and another member arrives, a beautiful runaway teen named Rain, sparking new tensions. As secrets slowly unfurl, Blue’s beliefs—about Goji, the guidelines that govern their seemingly idyllic lives, and the nature of family itself—begin to shift. With each revelation about a heartbreaking past he never imagined, Blue faces a choice between those he’s always trusted, and an uncertain future where he must risk everything in his quest for the truth.
+Part coming-of-age tale, part love story, part mystery, Clover Blue tenderly explores an unconventional but no less complex family that resonates with our deep-rooted yearning for home.
+Advance praise:
+“Clover Blue sparkles with love, warmth and magic. Vivid setting and unforgettable characters. I couldn’t put it down.” — Joanne Serling, Pushcart Prize nominee and author of Good Neighbors
+"An utterly captivating story about the power of secrets to completely twist, bend, and complicate a happy life. You will fall in love with Clover Blue and be rooting for him on every page of this masterfully told, gripping tale of family, friendship, love, loss and ultimately, home." — Anna Quinn, bestselling author of The Night Child
+“Exquisite use of language. Edwards writes with descriptive detail that draws the reader in and a perfect pace that leaves you wanting more.” — Flor Edwards, author of Apocalypse Child: A Life in End Times
+“Clover Blue burns with questions of identity, forgiveness, and truth. At the heart of Edwards’ clear prose is a desire for community that also reveals the pitfalls of clan. This is a delightful, thoughtful book.” — Melissa Scholes Young, author of Flood`,
+"https://www.amazon.com/Clover-Blue-Eldonna-Edwards-ebook/dp/B07H1YCJDY","https://www.barnesandnoble.com/w/clover-blue-eldonna-edwards/1129474161","https://www.indiebound.org/book/9781496712899"],
+["#5B3A55","THIS I KNOW","Winner of the 2019 NCPA Award for Fiction","Set in a small Midwest town in the late 1960s and helmed by an unforgettable young protagonist—compassionate, uncannily wise Grace—This I Know is a luminous coming-of-age story from an astonishing new voice.",
+`Eleven-year-old Grace Carter has a talent for hiding things. She’s had plenty of practice, burying thoughts and feelings that might anger her strict Evangelical pastor father, and concealing the deep intuition she carries inside. The Knowing, as Grace calls it, offers glimpses of people’s pasts and futures. It enables her to see into the depth of her mother’s sadness, and even allows Grace to talk to Isaac, her twin brother who died at birth. To her wise, loving Aunt Pearl, the Knowing is a family gift; to her daddy, it’s close to witchcraft.
+Grace can’t see into someone’s thoughts without their permission. But it doesn’t take her special talent to know that her small community is harboring its share of secrets. A young girl has gone missing. Within Grace’s own family too, the cracks are widening, as her sisters Hope, Joy, and Chastity enjoy the normal life that eludes Grace. It’s Grace’s kinship with other outsiders that keeps her afloat—Lyle, a gentle, homeless man, and Lola, a free-spirited new girl at school. But when her mother lapses into deep depression after bringing home a new baby, Grace will face a life-changing choice—ignore her gift and become the obedient daughter her father demands, or find the courage to make herself heard, even if it means standing apart . . .
+Praise:
+"Outstanding debut. Rendered in a voice at once singular and exquisite and with an old soul sense of wisdom." — Donna Everhart, Bestselling author of The Forgiving Kind
+"A heartfelt and beautifully crafted debut. THIS I KNOW shines. Don't miss this one." — Lesley Kagen, New York Times bestselling author of The Mutual Admiration Society
+“If you’re looking for good, old-fashioned storytelling, one that will pull you in from the beginning and never let go, this is the book for you.” — Historical Novels Society
+“Simply magical writing. Eldonna Edwards is a true storyteller.” — Cathy Lamb, author of No Place I’d Rather Be
+"A compelling allegorical tale about the fear of otherness." — Amy Impellizzeri, Award-winning Author of The Truth About Thea
+“A remarkable, inspiring story about clairvoyance, faith, and opening your heart—and mind—to the truth. I love this book!” — Barbara Claypole White, bestselling author of The Promise Between Us`,
+"https://www.amazon.com/This-I-Know-Eldonna-Edwards-ebook/dp/B074DGLHYD","https://www.barnesandnoble.com/w/this-i-know-eldonna-edwards/1126893647","https://www.indiebound.org/book/9781496712868"],
+["#D9644A","LOST IN TRANSPLANTATION","Memoir","Anne Lamott meets Nora Ephron in this entertaining memoir of massage therapist and single mother Ellie's mission to donate a kidney to an ailing stranger.",
+`What starts out as a single act of compassion turns into a four-year struggle peppered with bureaucratic and personal obstacles and an unexpected conclusion. Written with self-effacing humor and warm authenticity, Lost in Transplantation seeks to touch that place in each of us that hopes to find meaning and purpose in our overlapping lives.
+Praise:
+"Part memoir, part philosophy, part how-to guide for the altruistic organ donor -- it's an unconventional read by an unconventional woman. Ellie's story is compelling and heartfelt -- and her quirky humor, pink-tipped pigtails and transparent love light up every page. I read it in two sittings and emerged feeling cleansed, inspired and grateful. Ellie describes herself as agnostic, but I couldn't help hearing the words of Jesus at the Last Supper: This is my body, given for you...." — Kathleen Adams, Author & Founder/Director of Center for Journal Therapy
+"Edwards skillfully weaves a tale proving that fact is often stranger than fiction. Again and again Edwards' skill as a writer demonstrates what a gifted wordsmith can do with a nearly-unbelievable series of real life events. She is imminently vulnerable and refreshingly relatable, which makes her story that much more readable--and the be the change that Edwards was after, may very well be what happens to the reader after finishing her book." — Tom Franciskovich, Publisher; SLOLIFE Magazine`,
+"https://www.amazon.com/gp/product/0967038448","https://www.barnesandnoble.com/w/lost-in-transplantation-eldonna-edwards/1118633678","https://www.indiebound.org/book/9780967038445"]];
+$('#books').innerHTML=B.map(b=>{const btn=['Amazon','Barnes & Noble','IndieBound'].map((n,i)=>`<a class="btn" href="${b[5+i]}">${n}</a>`).join('');return `<article class="book" style="background:${b[0]}"><div class="ph cover">${b[1]}<br>(cover to come)</div><div><div class="badge">${b[2]}</div><h3>${b[1]}</h3><p>${b[3]}</p><button class="btn more">Read more</button><br>${btn}</div><div class="drawer" data-lenis-prevent><button class="btn close">Close</button>${b[4].split('\n').map(p=>`<p>${p}</p>`).join('')}</div></article>`}).join('');
+$$('.more').forEach(x=>x.onclick=()=>x.closest('.book').querySelector('.drawer').classList.add('show'));$$('.close').forEach(x=>x.onclick=()=>x.parentNode.classList.remove('show'));
+
+const M=[["Books","books"],["Bio","bio"],["Speaking","speaking"],["Events","events"],["Book Clubs","clubs"],["Contact","contact"]];
+$('#menu nav').innerHTML=M.map((m,i)=>`<a href="#${m[1]}"><span style="--dl:${.35+i*.07}s"><small>0${i+1}</small>${m[0]}</span></a>`).join('');
+const menu=$('#menu'),burger=$('#burger'),float=$('#float');
+function toggle(o){menu.classList.remove('wipe');root.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);float.style.opacity=0;lenis&&(o?lenis.stop():lenis.start())}
+burger.onclick=()=>toggle(!root.classList.contains('open'));
+addEventListener('keydown',e=>{if(e.key=='Escape'){toggle(false);$$('.drawer').forEach(d=>d.classList.remove('show'))}});
+$$('#menu nav a').forEach((a,i)=>{a.onclick=e=>{e.preventDefault();menu.classList.add('wipe');float.style.opacity=0;setTimeout(()=>{root.classList.remove('open');burger.setAttribute('aria-expanded',false);lenis&&lenis.start();go(a.hash);setTimeout(()=>menu.classList.remove('wipe'),900)},rm?0:800)};
+a.onmouseenter=()=>{if(!fine||mob)return;const src=i==0?IMG.covers[0]:IMG.bio[0];float.style.backgroundImage=src?`url("${src}")`:'';float.textContent=src?'':(i==0?'Book cover':'Eldonna')+' (image to come)';float.style.opacity=1};a.onmouseleave=()=>float.style.opacity=0});
+$$('a[href^="#"]:not(#menu a)').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.hash)});
+
+let c=0;$('h1').innerHTML='Luminous Voices, Unlikely Heroes'.split(' ').map((w,i)=>{const s=`<span style="display:inline-block">${[...w].map(ch=>`<i style="animation-delay:${1+c++*.05}s">${ch}</i>`).join('')}</span>`;return i==0?`<em>${s}</em>`:s}).join(' ');
+const q=$('#line p');q.innerHTML=q.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ws=$$('#line span');
+
+const T=[["“Eldonna’s ability to connect with the audience provided an opportunity for a meaningful and insightful experience. Her approachability and earnestness created an atmosphere of open and thoughtful dialogue”","Hilary Mayes, Special Events Coordinator, National Kidney Foundation of Michigan"],['"Eldonna is a joy to work with and she connected beautifully with our attendees."',"Betsy Hays, Speaker Coordinator, Central California Women's Conference"],['"Thank you so much for helping to make the 2015 Heartland Kidney Conference a big success! You were the shining star of our program. The images you shared in your presentation made us laugh and your heartfelt personal story caused us all to evaluate the real meaning of giving. You have an incredible story and an amazing style. I hope you have the opportunity to continue to share these gifts with others."',"Shane Perry, Interim Executive Director, Heartland Kidney Network"],['"Once in a while you read a book that just takes your breath away with its beauty and truth. This I Know is such a book. One of the most beautiful coming of age stories I’ve ever read and it will stay with me for a long, long time."',"Rosemary S., Librarian"]];
+$('#quotes').innerHTML=T.map((t,i)=>`<blockquote class="big${i?'':' on'}">${t[0]}<cite>— ${t[1]}</cite></blockquote>`).join('');
+let qi=0;setInterval(()=>{const x=$$('.big');x[qi].classList.remove('on');qi=(qi+1)%4;x[qi].classList.add('on')},7000);
+const S="Very engaging presenter!|Very inspiring and I enjoyed her message.|Good information!|It’s exactly what I needed to hear.|Caring person. Good message!|Eldonna is a blessing to the world.|Lovely and inspirational lady. I could feel the compassion! Loved it!|Inspiring personal story|Wonderful!|Very inspiring and I would love to come again.|Wow!|Excellent!|Very inspirational! Loved it!|Great speaker!|Awesome speaker! Very, very inspirational!!|Well presented in a very caring way to all|Great message in today’s fast and selfish world.|Simple and purposeful. Good energy.".split('|');
+$$('.mq div').forEach((m,i)=>m.innerHTML=S.slice(i*9,i*9+9).map(s=>`<span>${s}</span>`).join('').repeat(2));
+
+const E=[["Thu May 16, 7:00 PM","Loutit Library, 407 Columbus St, Grand Haven, MI","http://loutitlibrary.org/calendar"],["Sun May 19, 1:00 PM","The Bookman, 714 Washington, Grand Haven, MI","https://bookmanbookstore.indielite.org/"],["Sat June 1, 2:00 PM","Barnes & Noble, 894 Marsh St., San Luis Obispo, CA","https://stores.barnesandnoble.com/store/2676"],["Mon June 3, 6:00 PM","Mystery Monday Dinner Adventure, 18512 McArthur Blvd, Irvine, CA","http://adventuresbythebook.com/autherevent/mystery-monday-dinner-adventure/"],["Sat June 8, 1:00 PM","The Book Loft, 1680 Mission Dr., Solvang, CA","http://www.bookloftsolvang.com/"],["Sun June 9, 2:00 PM","Carlsbad Library, 1775 Dove Lane, Carlsbad, CA","http://www.carlsbadca.gov/services/depts/library/"],["Sat June 29, 2:00 PM","Atascadero Library, 6555 Capistrono, Atascadero","https://www.slolibrary.org/index.php/about/locations/atascadero-library"],["Mon July 29, 7:00 PM","Chaucer's Bookstore, 3321 State St., Santa Barbara, CA","http://www.chaucersbooks.com/"],["Tue July 30, 7:00 PM","Coalesce Bookstore, 845 Main St., Morro Bay, CA","http://www.coalescebookstore.com/"],["Wed July 31, 6:30 PM","BookSmart Morgan Hill, 421 Vineyard Town Center","https://mybooksmart.indielite.org/"],["Thu August 1, 7:00 PM","Books Inc Palo Alto, 855 El Camino Real, Palo Alto, CA","https://www.booksinc.net/PaloAlto"],["Fri August 2, 7:00 PM","Copperfield's Books, 138 N. Main St, Sebastopol, CA","https://www.copperfieldsbooks.com/sebastopol"]];
+$('#road').innerHTML=E.map(e=>`<a class="tk" href="${e[2]}"><b>${e[0]}, 2019</b>${e[1]}</a>`).join('');
+
+// constellation: 1 → 1 → 2 → 4 → 8 → 16 → 32
+const sizes=mob?[1,1,2,4,8,12]:[1,1,2,4,8,16,32];let prev=[],out='';
+sizes.forEach((n,g)=>{const cur=[];for(let i=0;i<n;i++){const a=i/n*6.283+g*.7,r=g*(mob?4.5:8),p=g==0?[42,50]:g==1?[56,44]:[50+Math.cos(a)*r*(mob?.8:1.25),50+Math.sin(a)*r];cur.push(p);
+if(g){const f=prev[Math.floor(i*prev.length/n)];out+=`<line data-g="${g}" x1="${f[0]}" y1="${f[1]}" x2="${p[0]}" y2="${p[1]}" stroke="#F2B44C" stroke-width=".18" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`}
+out+=`<circle data-g="${g}" cx="${p[0]}" cy="${p[1]}" r="${g<2?1.1:.6}" fill="#F2B44C" style="filter:drop-shadow(0 0 1px #F2B44C)"/>`}prev=cur});
+$('#kind svg').innerHTML=out;
+const beats=["In 2010 Eldonna donated a kidney to a virtual stranger,","setting off a chain of kidney transplants.","Love is a <em>verb.</em>"];
+
+$$('.cover').forEach((e,i)=>put(e,IMG.covers[i]));$$('#photo .ph').forEach((e,i)=>put(e,IMG.bio[i]));put($('#tilt'),IMG.speaking);
+$('#letter').onsubmit=async e=>{e.preventDefault();const n=$('#note');if(!ENDPOINT){n.textContent="This form isn't connected yet, so your message was not sent.";return}
+try{const r=await fetch(ENDPOINT,{method:'POST',body:new FormData(e.target),headers:{Accept:'application/json'}});if(!r.ok)throw 0;e.target.classList.add('fly')}catch{n.textContent="Your message didn't send. Please try again."}};
+new IntersectionObserver(x=>x.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.15}).observe($('#letter'));
+
+let mx=innerWidth/2,my=innerHeight/3,fx=-20,fy=my;
+addEventListener('mousemove',e=>{if(!fine||rm)return;mx=e.clientX;my=e.clientY;const h=$('#hero'),r=h.getBoundingClientRect();h.style.setProperty('--x',mx+'px');h.style.setProperty('--y',my-r.top+'px');
+float.style.transform=`translate(${mx+30}px,${my-130}px) rotate(${(mx/innerWidth-.5)*14}deg)`;
+const b=burger.getBoundingClientRect(),dx=mx-b.x-28,dy=my-b.y-28;burger.style.translate=Math.hypot(dx,dy)<80?`${dx*.25}px ${dy*.25}px`:'0 0';
+$$('.cover').forEach(c=>c.style.transform=`perspective(900px) rotateY(${(mx/innerWidth-.5)*26}deg) rotateX(${(.5-my/innerHeight)*12}deg)`)});
+
+const prog=s=>{const r=$(s).getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-innerHeight))};
+const size=()=>$('#events').style.height=innerWidth<=800||rm?'auto':$('#road').scrollWidth-innerWidth+innerHeight+'px';
+addEventListener('resize',size);size();document.fonts.ready.then(size);
+function frame(t){const H=innerHeight;
+$$('.para').forEach((p,i)=>{const r=p.getBoundingClientRect();if(r.top<H*.6&&r.bottom>H*.5)$$('#photo .ph').forEach((x,j)=>x.classList.toggle('on',i==j))});
+if(!rm){
+$$('#hero .ly').forEach(l=>l.style.transform=`translateY(${scrollY*l.dataset.s}px)`);
+const a=prog('#line')*1.25*ws.length;ws.forEach((w,i)=>{w.style.opacity=a>i?1:.12;w.style.color=a>i&&a<i+4?'#F2B44C':'#F5EFE2'});
+const books=$$('.book');books.forEach((b,i)=>{const n=books[i+1],p=n?cl(1-n.getBoundingClientRect().top/H):0;b.style.transform=`scale(${1-.08*p})`;b.style.filter=p?`blur(${p*4}px)`:''});
+const k=prog('#kind'),g=k*(sizes.length+1);$$('#kind [data-g]').forEach(el=>{const d=cl(g-el.dataset.g);el.tagName=='line'?el.style.strokeDashoffset=1-d:el.style.opacity=el.dataset.g==0?1:cl((d-.8)*5)});
+const dawn=cl((k-.68)*4);$('#dawn').style.opacity=dawn;const bt=$('#beat'),bi=k<.3?0:k<.6?1:2;if(bt.dataset.i!=bi){bt.dataset.i=bi;bt.innerHTML=beats[bi]}
+bt.style.color=dawn>.5?'#1B1A17':'#F5EFE2';bt.style.setProperty('--bg',dawn>.5?'#FBF6EC':'#0D1117');
+const s=cl((H-$('#tilt').getBoundingClientRect().top)/(H*.8));$('#tilt').style.transform=`perspective(1200px) rotateX(${35*(1-s)}deg) scale(${.9+.1*s})`;
+$('#call').classList.toggle('on',prog('#club')>.4);$('#phone').style.transform=`translateY(${(1-cl((H-$('#club').getBoundingClientRect().top)/H))*60}vh)`;
+const ev=prog('#events'),road=$('#road');if(innerWidth>800){road.style.transform=`translateX(${-ev*(road.scrollWidth-innerWidth)}px)`;road.style.setProperty('--p',ev)}
+$$('.tk').forEach((x,i)=>{const r=x.getBoundingClientRect();x.classList.toggle('on',innerWidth>800?$('#events').getBoundingClientRect().top<H*.4&&r.left<innerWidth*.85:r.top<H*.9)});
+const end=cl((H-$('#end').getBoundingClientRect().top)/H);$('#sun').style.transform=`translateY(${(1-end)*40}vw)`;
+// firefly: wanders, then lands on the final letter
+let tx=innerWidth*(.5+.38*Math.sin(scrollY/700))+Math.sin(t/900)*20,ty=H*(.45+.25*Math.cos(scrollY/500))+Math.cos(t/700)*15;
+if(end>.6){const r=$('#name').getBoundingClientRect();tx=r.right-12;ty=r.top+r.height*.3}
+fx+=(tx-fx)*.035;fy+=(ty-fy)*.035;$('#fly').style.transform=`translate(${fx}px,${fy}px)`}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>
